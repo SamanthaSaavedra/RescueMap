@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CITIZEN
+  VOLUNTEER
+  ORG
+}
+
+enum ReportCategory {
+  PEOPLE_TRAPPED
+  WATER
+  FOOD
+  MEDICINE
+  SHELTER
+  BLOCKED_ROADS
+  DAMAGED_INFRASTRUCTURE
+  OTHER
+}
+
+enum ReportStatus {
+  PENDING
+  EN_ROUTE
+  RESOLVED
+  CLOSED
+}
+
+model User {
+  id        String    @id @default(uuid())
+  name      String
+  role      UserRole  @default(CITIZEN)
+  contact   String?
+  assignedReports Report[] @relation("AssignedReports")
+
+  @@map("users")
+}
+
+model Report {
+  id          String        @id @default(uuid())
+  latitude    Float
+  longitude   Float
+  category    ReportCategory
+  description String        @db.Text
+  imageUrl    String?       @map("image_url")
+  status      ReportStatus  @default(PENDING)
+  assignedToId String?      @map("assigned_to_id")
+  assignedTo  User?         @relation("AssignedReports", fields: [assignedToId], references: [id], onDelete: SetNull)
+  createdAt   DateTime      @default(now()) @map("created_at")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+
+  @@index([category])
+  @@index([status])
+  @@index([assignedToId])
+  @@map("reports")
+}

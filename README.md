@@ -98,19 +98,20 @@ ONGs, instituciones y equipos de respuesta encargados de coordinar recursos y mo
 
 ## Frontend
 
-* React
-* TypeScript
-* Leaflet
-* OpenStreetMap
+* React + Vite + TypeScript
+* TailwindCSS
+* react-leaflet
+* PWA manifest para soporte offline futuro
 
 ## Backend
 
-* Spring Boot
-* REST API
+* Node.js + Express + TypeScript
+* Prisma ORM
+* Integración con servicios externos de alertas sísmicas
 
 ## Base de datos
 
-* PostgreSQL
+* PostgreSQL + PostGIS
 
 ## Despliegue
 
@@ -135,11 +136,11 @@ ONGs, instituciones y equipos de respuesta encargados de coordinar recursos y mo
                       │
                       │ Crear reporte
                       ▼
-              Frontend (React)
+      Frontend (React + Vite + Leaflet)
                       │
-              REST API (Spring Boot)
+      Backend (Node.js + Express + Prisma)
                       │
-                PostgreSQL
+        PostgreSQL + PostGIS
                       │
         OpenStreetMap + Leaflet
                       ▲

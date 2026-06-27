@@ -1,0 +1,17 @@
+{
+  "name": "RescueMap",
+  "short_name": "RescueMap",
+  "description": "Mapa colaborativo para coordinar ayuda durante emergencias.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
